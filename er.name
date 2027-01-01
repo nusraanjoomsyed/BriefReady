@@ -1,0 +1,63 @@
+[33mcommit 5483ff6289af27ffd87146de49510698c05f28fc[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m
+Author: Syed ALthaf Jan <syedalthafjan@gmail.com>
+Date:   Fri Jan 1 18:16:08 2027 +0530
+
+    BriefReady
+
+ .gitignore                                         |   9 [32m+[m
+ .vscode/launch.json                                |   8 [32m+[m
+ AI_Module/.env.example                             |   2 [32m+[m
+ AI_Module/.gitignore                               |   5 [32m+[m
+ AI_Module/ai/__init__.py                           |   0
+ AI_Module/ai/analysis/__init__.py                  |   0
+ AI_Module/ai/analysis/ambiguity_detector.py        |  37 [32m+[m
+ AI_Module/ai/analysis/clarification_generator.py   |  53 [32m++[m
+ AI_Module/ai/analysis/contradiction_detector.py    |  39 [32m+[m
+ AI_Module/ai/analysis/dependency_analyzer.py       |  39 [32m+[m
+ AI_Module/ai/analysis/project_analyzer.py          | 131 [32m+++[m
+ AI_Module/ai/analysis/requirement_extractor.py     |  39 [32m+[m
+ AI_Module/ai/brief/__init__.py                     |   0
+ AI_Module/ai/brief/brief_generator.py              |  75 [32m++[m
+ AI_Module/ai/config.py                             |  13 [32m+[m
+ AI_Module/ai/llm_client.py                         |  98 [32m++[m
+ AI_Module/ai/pipeline.py                           |  22 [32m+[m
+ AI_Module/ai/processing/__init__.py                |   0
+ AI_Module/ai/processing/answer_analyzer.py         | 119 [32m+++[m
+ AI_Module/ai/processing/checklist_manager.py       |  30 [32m+[m
+ AI_Module/ai/processing/context_manager.py         |  15 [32m+[m
+ AI_Module/ai/schemas/__init__.py                   |   0
+ AI_Module/ai/schemas/input_schema.py               |  28 [32m+[m
+ AI_Module/ai/schemas/output_schema.py              |  54 [32m++[m
+ .../accuracy_results_20270101_104424.json          | 996 [32m+++++++++++++++++++++[m
+ AI_Module/main.py                                  |   0
+ AI_Module/requirements.txt                         |   4 [32m+[m
+ AI_Module/test_groq.py                             |  10 [32m+[m
+ AI_Module/tests/evaluate_accuracy.py               | 741 [32m+++++++++++++++[m
+ AI_Module/tests/score_accuracy.py                  | 124 [32m+++[m
+ AI_Module/tests/test_analyzer.py                   | 101 [32m+++[m
+ AI_Module/tests/test_answer_analyzer.py            |  95 [32m++[m
+ AI_Module/tests/test_brief_generator.py            |  74 [32m++[m
+ AI_Module/tests/test_checklist_manager.py          |  62 [32m++[m
+ AI_Module/tests/test_context_manager.py            |  50 [32m++[m
+ AI_Module/tests/test_input_schema.py               |  59 [32m++[m
+ AI_Module/tests/test_llm_client.py                 | 189 [32m++++[m
+ AI_Module/tests/test_pipeline.py                   | 111 [32m+++[m
+ AI_Module/tests/test_pipeline_live.py              |  41 [32m+[m
+ README.md                                          |  66 [32m++[m
+ backend/.gitignore                                 |   5 [32m+[m
+ backend/app.py                                     |  39 [32m+[m
+ backend/config.py                                  |  20 [32m+[m
+ backend/requirements.txt                           |   7 [32m+[m
+ backend/routes/__init__.py                         |  13 [32m+[m
+ backend/routes/analysis_route.py                   |  34 [32m+[m
+ backend/routes/brief_routes.py                     |  28 [32m+[m
+ backend/routes/history_routes.py                   |  27 [32m+[m
+ backend/routes/project_routes.py                   |  32 [32m+[m
+ backend/routes/question_route.py                   |  17 [32m+[m
+ backend/routes/ui_routes.py                        |  61 [32m++[m
+ backend/schemas/__init__.py                        |   7 [32m+[m
+ backend/schemas/project.py                         |   8 [32m+[m
+ .../schemas/validators/ai.response_validator.py    |  33 [32m+[m
+ backend/schemas/validators/project_validator.py    |  52 [32m++[m
+ backend/services/ai_module.py                      |  61 [32m++[m
+ backend/services/ai_service.py                     |  54 [32m++[m
