@@ -1,0 +1,7 @@
+Flask>=3.0,<4
+flask-cors>=4.0
+python-dotenv>=1.0
+requests>=2.31
+groq==1.7.0
+pydantic>=2.11
+gunicorn>=23; sys_platform != "win32"

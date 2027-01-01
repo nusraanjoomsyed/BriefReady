@@ -1,0 +1,996 @@
+{
+    "1": {
+        "requirements": [
+            {
+                "requirement": "Students can search for books",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Students can view book availability",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Students can borrow books",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Students can return borrowed books",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Librarians can add new books",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Librarians can update book details",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Librarians can remove books",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Librarians can manage borrowing records",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "System sends email reminders to students before return deadlines",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Student and librarian accounts use secure authentication",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "System supports 300 simultaneous users",
+                "category": "Non-Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "System maintains 99.5% monthly availability",
+                "category": "Non-Functional",
+                "priority": "High"
+            }
+        ],
+        "ambiguities": [
+            {
+                "requirement": "System sends email reminders to students before return deadlines",
+                "issue": "Timing of reminders",
+                "missing_detail": "How many days before the deadline should reminders be sent?"
+            },
+            {
+                "requirement": "Student and librarian accounts use secure authentication",
+                "issue": "Authentication method",
+                "missing_detail": "Which authentication protocols or standards should be used?"
+            }
+        ],
+        "contradictions": [],
+        "dependencies": [
+            {
+                "requirement": "Students can borrow books",
+                "depends_on": "Students can view book availability",
+                "explanation": "Borrowing requires knowledge of availability"
+            },
+            {
+                "requirement": "Students can return borrowed books",
+                "depends_on": "Students can borrow books",
+                "explanation": "Returning is only possible if a book has been borrowed"
+            },
+            {
+                "requirement": "System sends email reminders to students before return deadlines",
+                "depends_on": "Students can borrow books",
+                "explanation": "Reminders are relevant only for borrowed books"
+            },
+            {
+                "requirement": "Librarians can manage borrowing records",
+                "depends_on": "Students can borrow books",
+                "explanation": "Borrowing records are created when students borrow books"
+            }
+        ],
+        "clarification_questions": [
+            {
+                "question": "How many days before the return deadline should the system send email reminders?",
+                "reason": "Determines reminder scheduling logic",
+                "priority": "High"
+            },
+            {
+                "question": "Which authentication protocols (e.g., OAuth 2.0, SAML, JWT) should be implemented for secure authentication?",
+                "reason": "Defines security implementation details",
+                "priority": "High"
+            },
+            {
+                "question": "What is the expected peak load in terms of requests per second to support 300 simultaneous users?",
+                "reason": "Guides performance tuning and infrastructure sizing",
+                "priority": "Medium"
+            }
+        ]
+    },
+    "2": {
+        "requirements": [
+            {
+                "requirement": "Customers must be able to transfer money to other bank accounts",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Customers must be able to view their transaction history",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "All transactions must be processed instantly",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "The application must work completely without an internet connection",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "All transactions must be synchronized with the bank's central server immediately after they are initiated",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Customers should be able to access their accounts without authentication",
+                "category": "Functional",
+                "priority": "Low"
+            },
+            {
+                "requirement": "For security, every customer must authenticate using a password and OTP before accessing account information",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "The application must not store any customer or transaction data",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "The system must maintain a complete transaction history for customers to review their previous transactions",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "The application must be available offline",
+                "category": "Non-Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Transactions must be synchronized immediately after initiation",
+                "category": "Non-Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "No customer or transaction data may be stored locally",
+                "category": "Non-Functional",
+                "priority": "High"
+            }
+        ],
+        "ambiguities": [
+            {
+                "requirement": "Customers should be able to access their accounts without authentication",
+                "issue": "Contradicts security requirement",
+                "missing_detail": "Clarify how authentication is bypassed or if this applies to specific scenarios"
+            },
+            {
+                "requirement": "The application must not store any customer or transaction data",
+                "issue": "Contradicts requirement to maintain transaction history",
+                "missing_detail": "Define where transaction history is stored and how it is accessed without local storage"
+            }
+        ],
+        "contradictions": [
+            {
+                "requirement_1": "Customers should be able to access their accounts without authentication",
+                "requirement_2": "For security, every customer must authenticate using a password and OTP before accessing account information",
+                "explanation": "These two requirements directly conflict regarding authentication"
+            }
+        ],
+        "dependencies": [
+            {
+                "requirement": "All transactions must be synchronized with the bank's central server immediately after they are initiated",
+                "depends_on": "The application must work completely without an internet connection",
+                "explanation": "Synchronization requires connectivity, yet the app must function offline"
+            }
+        ],
+        "clarification_questions": [
+            {
+                "question": "How can customers access their accounts without authentication while also requiring password and OTP authentication?",
+                "reason": "Conflicting authentication requirements",
+                "priority": "High"
+            },
+            {
+                "question": "Where is the transaction history stored if the application must not store any customer or transaction data?",
+                "reason": "Contradiction between storing history and not storing data",
+                "priority": "High"
+            },
+            {
+                "question": "What mechanisms are in place to synchronize transactions immediately after initiation when the application may be offline?",
+                "reason": "Requires clarification on offline synchronization strategy",
+                "priority": "High"
+            }
+        ]
+    },
+    "3": {
+        "requirements": [
+            {
+                "requirement": "Customers can browse restaurants and menus",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Customers can place orders for food items",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Customers receive updates about their orders",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Restaurants can manage their menus",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Restaurants can manage incoming orders",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Application provides fast delivery",
+                "category": "Non-Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Application offers a good user experience",
+                "category": "Non-Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Application is secure",
+                "category": "Non-Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Application supports many users",
+                "category": "Non-Functional",
+                "priority": "High"
+            }
+        ],
+        "ambiguities": [
+            {
+                "requirement": "Customers receive updates about their orders",
+                "issue": "Unspecified update channels",
+                "missing_detail": "Email, SMS, push notifications, or in-app alerts"
+            },
+            {
+                "requirement": "Application provides fast delivery",
+                "issue": "No performance metrics defined",
+                "missing_detail": "Target delivery time, response time, throughput"
+            },
+            {
+                "requirement": "Application offers a good user experience",
+                "issue": "No usability criteria specified",
+                "missing_detail": "Accessibility standards, UI/UX guidelines, load time thresholds"
+            }
+        ],
+        "contradictions": [],
+        "dependencies": [
+            {
+                "requirement": "Customers receive updates about their orders",
+                "depends_on": "Customers can place orders for food items",
+                "explanation": "Order updates are only relevant after an order is placed"
+            },
+            {
+                "requirement": "Restaurants can manage incoming orders",
+                "depends_on": "Customers can place orders for food items",
+                "explanation": "Order management requires orders to exist"
+            },
+            {
+                "requirement": "Application provides fast delivery",
+                "depends_on": "Application supports many users",
+                "explanation": "Scalability is needed to maintain speed under high load"
+            }
+        ],
+        "clarification_questions": [
+            {
+                "question": "What specific channels should be used for order updates (e.g., email, SMS, push notifications, in-app alerts)?",
+                "reason": "Determines integration and user experience design",
+                "priority": "High"
+            },
+            {
+                "question": "What is the target delivery time from order placement to customer receipt?",
+                "reason": "Defines performance benchmarks for 'fast delivery'",
+                "priority": "High"
+            },
+            {
+                "question": "What scalability metrics are required to support many users (e.g., concurrent users, peak load)?",
+                "reason": "Guides infrastructure and performance planning",
+                "priority": "High"
+            },
+            {
+                "question": "Which accessibility standards must the application comply with?",
+                "reason": "Ensures inclusive user experience",
+                "priority": "Medium"
+            }
+        ]
+    },
+    "4": {
+        "requirements": [
+            {
+                "requirement": "Students can view their examination schedules and results",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Faculty members can enter marks and view student results",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Only examination administrators can modify student marks",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Faculty members can correct marks whenever an error is identified",
+                "category": "Functional",
+                "priority": "Medium"
+            },
+            {
+                "requirement": "Administrators can manage student and faculty accounts",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Students must not be able to modify their examination results",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "The system must maintain a secure record of all mark changes",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "The system should enforce role-based access control for all operations",
+                "category": "Non-Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "All data transmissions must be encrypted using TLS 1.2 or higher",
+                "category": "Non-Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "The system should be available 99.9% of the time excluding scheduled maintenance",
+                "category": "Non-Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "The system should log all user actions for audit purposes",
+                "category": "Non-Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "The system should provide a user-friendly interface for all user roles",
+                "category": "Non-Functional",
+                "priority": "Medium"
+            }
+        ],
+        "ambiguities": [
+            {
+                "requirement": "Faculty members can correct marks whenever an error is identified",
+                "issue": "Unclear scope of correction authority",
+                "missing_detail": "Whether faculty can correct marks for any student or only their own"
+            },
+            {
+                "requirement": "The system should maintain a secure record of all mark changes",
+                "issue": "Unclear definition of 'secure record'",
+                "missing_detail": "Specific security controls, retention period, and audit trail format"
+            }
+        ],
+        "contradictions": [],
+        "dependencies": [
+            {
+                "requirement": "Only examination administrators can modify student marks",
+                "depends_on": "Role-based access control must be implemented",
+                "explanation": "Modification authority requires that administrators have a distinct role with elevated permissions"
+            },
+            {
+                "requirement": "Faculty members can correct marks whenever an error is identified",
+                "depends_on": "Faculty members must have permission to edit marks",
+                "explanation": "Correction authority implies a subset of the modify permission granted to administrators"
+            },
+            {
+                "requirement": "The system must maintain a secure record of all mark changes",
+                "depends_on": "All mark modifications and corrections must be logged",
+                "explanation": "Secure record relies on capturing each change event"
+            }
+        ],
+        "clarification_questions": [
+            {
+                "question": "What specific roles and permissions should be defined for administrators, faculty, and students regarding mark modification and correction?",
+                "reason": "Clarifies authority boundaries and resolves potential conflicts between administrator-only modification and faculty correction rights",
+                "priority": "High"
+            },
+            {
+                "question": "What security controls are required for the 'secure record' of mark changes (e.g., encryption, tamper-evidence, retention period)?",
+                "reason": "Defines technical requirements for auditability and data protection",
+                "priority": "High"
+            },
+            {
+                "question": "Are faculty members allowed to correct marks for students in courses they do not teach?",
+                "reason": "Determines scope of correction authority and potential need for additional access controls",
+                "priority": "Medium"
+            },
+            {
+                "question": "What is the expected uptime requirement for the system, and how should scheduled maintenance be handled?",
+                "reason": "Clarifies availability targets and maintenance windows for non-functional requirement",
+                "priority": "Low"
+            }
+        ]
+    },
+    "5": {
+        "requirements": [
+            {
+                "requirement": "Patients can register and log in",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Patients can view doctors and their available appointment slots",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Patients can book an available appointment",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "System prevents two patients from booking the same appointment slot",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Patients receive a booking confirmation after successful booking",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Patients can cancel their appointments",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "System automatically makes cancelled appointment slots available for other patients",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Doctors can view their appointment schedules",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "System sends appointment reminders before scheduled visits",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "System must be secure and protect patient data",
+                "category": "Non-Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "System must be available 99% of the time",
+                "category": "Non-Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "System must respond to user actions within 2 seconds",
+                "category": "Non-Functional",
+                "priority": "Medium"
+            }
+        ],
+        "ambiguities": [
+            {
+                "requirement": "Patients can register and log in",
+                "issue": "Unspecified authentication method",
+                "missing_detail": "Password policy, multi-factor authentication, account recovery process"
+            },
+            {
+                "requirement": "System sends appointment reminders before scheduled visits",
+                "issue": "Timing of reminders not defined",
+                "missing_detail": "How many days/hours before the appointment reminders are sent"
+            },
+            {
+                "requirement": "System must be available 99% of the time",
+                "issue": "Availability metric unclear",
+                "missing_detail": "Definition of uptime, maintenance windows, SLA details"
+            }
+        ],
+        "contradictions": [],
+        "dependencies": [
+            {
+                "requirement": "System prevents two patients from booking the same appointment slot",
+                "depends_on": "Patients can book an available appointment",
+                "explanation": "The prevention logic applies only when booking occurs"
+            },
+            {
+                "requirement": "System automatically makes cancelled appointment slots available for other patients",
+                "depends_on": "Patients can cancel their appointments",
+                "explanation": "Cancellation must occur before slots become available"
+            },
+            {
+                "requirement": "System sends appointment reminders before scheduled visits",
+                "depends_on": "Patients receive a booking confirmation after successful booking",
+                "explanation": "Reminders are sent only for confirmed appointments"
+            }
+        ],
+        "clarification_questions": [
+            {
+                "question": "What authentication methods should be supported for patient registration and login?",
+                "reason": "Determines security implementation and user experience",
+                "priority": "High"
+            },
+            {
+                "question": "When should appointment reminders be sent (e.g., 24 hours, 48 hours before the appointment)?",
+                "reason": "Defines reminder scheduling logic",
+                "priority": "High"
+            },
+            {
+                "question": "What is the acceptable uptime definition for the 99% availability requirement?",
+                "reason": "Clarifies SLA and maintenance windows",
+                "priority": "Medium"
+            }
+        ]
+    },
+    "6": {
+        "requirements": [
+            {
+                "requirement": "Students can view attendance, marks, and announcements",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Faculty can upload marks and update attendance",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Administrators can manage student and faculty accounts",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "System must work completely offline",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "All student information must synchronize with a central cloud database in real time",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Users receive notifications instantly",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Application should be fast and user-friendly",
+                "category": "Non-Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "System should support 5000 simultaneous users",
+                "category": "Non-Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Only administrators are allowed to modify student records",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Faculty should be able to update attendance and marks",
+                "category": "Functional",
+                "priority": "High"
+            }
+        ],
+        "ambiguities": [
+            {
+                "requirement": "System must work completely offline",
+                "issue": "Definition of offline behavior",
+                "missing_detail": "How does the system function without network connectivity?"
+            },
+            {
+                "requirement": "All student information must synchronize with a central cloud database in real time",
+                "issue": "Conflict with offline requirement",
+                "missing_detail": "Mechanism for offline data capture and subsequent synchronization"
+            },
+            {
+                "requirement": "Users receive notifications instantly",
+                "issue": "Notification delivery mechanism",
+                "missing_detail": "Whether notifications are push, email, or in-app and how instant is defined"
+            }
+        ],
+        "contradictions": [
+            {
+                "requirement_1": "System must work completely offline",
+                "requirement_2": "All student information must synchronize with a central cloud database in real time",
+                "explanation": "Offline operation implies no network connectivity, yet real-time cloud synchronization requires continuous connectivity."
+            }
+        ],
+        "dependencies": [
+            {
+                "requirement": "All student information must synchronize with a central cloud database in real time",
+                "depends_on": "System must work completely offline",
+                "explanation": "Synchronization requires a network connection, which conflicts with the offline requirement, indicating a dependency that must be clarified."
+            }
+        ],
+        "clarification_questions": [
+            {
+                "question": "What does completely offline mean in terms of data availability and functionality?",
+                "reason": "To resolve the conflict between offline operation and real-time cloud synchronization.",
+                "priority": "High"
+            },
+            {
+                "question": "How should the system handle data updates made while offline once connectivity is restored?",
+                "reason": "To understand synchronization strategy and conflict resolution.",
+                "priority": "High"
+            },
+            {
+                "question": "What types of notifications are required and what channels should they use?",
+                "reason": "To design notification delivery mechanisms.",
+                "priority": "Medium"
+            },
+            {
+                "question": "What performance metrics define fast and user-friendly for the application?",
+                "reason": "To set measurable non-functional requirements.",
+                "priority": "Low"
+            }
+        ]
+    },
+    "7": {
+        "requirements": [
+            {
+                "requirement": "Teachers can create courses and upload learning materials",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Students can access courses and complete assignments",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Teachers can evaluate assignments and provide feedback",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Parents can monitor their children's academic progress",
+                "category": "Functional",
+                "priority": "Medium"
+            },
+            {
+                "requirement": "The system provides online examinations",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "The application is affordable",
+                "category": "Non-Functional",
+                "priority": "Medium"
+            },
+            {
+                "requirement": "The application is easy to use",
+                "category": "Non-Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "The application is reliable",
+                "category": "Non-Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "The system supports different types of users",
+                "category": "Functional",
+                "priority": "Medium"
+            }
+        ],
+        "ambiguities": [
+            {
+                "requirement": "The system provides online examinations",
+                "issue": "Scope of examinations",
+                "missing_detail": "Types of exams, assessment methods, and grading criteria"
+            },
+            {
+                "requirement": "The application is affordable",
+                "issue": "Definition of affordability",
+                "missing_detail": "Cost model, target price point, and funding sources"
+            },
+            {
+                "requirement": "The application is easy to use",
+                "issue": "Usability metrics",
+                "missing_detail": "Target user proficiency levels, usability testing criteria"
+            }
+        ],
+        "contradictions": [],
+        "dependencies": [
+            {
+                "requirement": "Teachers can evaluate assignments and provide feedback",
+                "depends_on": "Students can complete assignments",
+                "explanation": "Evaluation requires completed assignments"
+            },
+            {
+                "requirement": "Parents can monitor their children's academic progress",
+                "depends_on": "Students can access courses and complete assignments",
+                "explanation": "Progress data is derived from student activity"
+            },
+            {
+                "requirement": "The system provides online examinations",
+                "depends_on": "Teachers can create courses and upload learning materials",
+                "explanation": "Examinations are part of courses"
+            }
+        ],
+        "clarification_questions": [
+            {
+                "question": "What specific types of online examinations are required (e.g., multiple-choice, essay, timed, proctored)?",
+                "reason": "Clarifies scope and technical requirements for exam delivery",
+                "priority": "High"
+            },
+            {
+                "question": "What is the target price point or cost model to define 'affordable'?",
+                "reason": "Determines budget constraints and resource allocation",
+                "priority": "High"
+            },
+            {
+                "question": "Which user roles need access to which features (e.g., parents can view grades but not assignments)?",
+                "reason": "Defines role-based access control and security requirements",
+                "priority": "Medium"
+            },
+            {
+                "question": "What usability metrics or standards should the application meet to be considered 'easy to use'?",
+                "reason": "Guides UI/UX design and testing",
+                "priority": "Medium"
+            }
+        ]
+    },
+    "8": {
+        "requirements": [
+            {
+                "requirement": "HR administrators can add new employee records",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "HR administrators can register employees in the system",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "HR administrators can update employee information",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "HR administrators can edit employee details",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "HR administrators can remove employee records",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Managers can view details of employees working under them",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Employees can view their own profiles",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Employees can update their contact information",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Administrators can search for employees by name or ID",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "The system protects employee information from unauthorized access",
+                "category": "Non-Functional",
+                "priority": "High"
+            }
+        ],
+        "ambiguities": [
+            {
+                "requirement": "HR administrators can register employees in the system",
+                "issue": "Unclear what 'register' entails beyond adding records",
+                "missing_detail": "Definition of registration process and required data"
+            },
+            {
+                "requirement": "The system protects employee information from unauthorized access",
+                "issue": "No specific security mechanisms or standards mentioned",
+                "missing_detail": "Security requirements such as authentication, authorization, encryption, audit logging"
+            }
+        ],
+        "contradictions": [],
+        "dependencies": [
+            {
+                "requirement": "HR administrators can update employee information",
+                "depends_on": "HR administrators can add new employee records",
+                "explanation": "Updating requires that records exist"
+            },
+            {
+                "requirement": "HR administrators can remove employee records",
+                "depends_on": "HR administrators can add new employee records",
+                "explanation": "Removal operates on existing records"
+            },
+            {
+                "requirement": "Employees can update their contact information",
+                "depends_on": "Employees can view their own profiles",
+                "explanation": "Updating contact info presumes profile exists"
+            },
+            {
+                "requirement": "Managers can view details of employees working under them",
+                "depends_on": "HR administrators can add new employee records",
+                "explanation": "Manager view relies on employee records being present"
+            }
+        ],
+        "clarification_questions": [
+            {
+                "question": "What specific data fields are required when HR administrators register an employee?",
+                "reason": "To define the registration process and data model",
+                "priority": "High"
+            },
+            {
+                "question": "What authentication and authorization mechanisms are required to protect employee information?",
+                "reason": "To specify security controls and compliance requirements",
+                "priority": "High"
+            },
+            {
+                "question": "Are there any role-based access control rules beyond the ones listed (HR, Manager, Employee, Administrator)?",
+                "reason": "To clarify permissions and potential conflicts",
+                "priority": "Medium"
+            }
+        ]
+    },
+    "9": {
+        "requirements": [
+            {
+                "requirement": "Customers can register an account",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Customers can log in to their account",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Customers can search for products",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Customers can add products to their shopping cart",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Customers can place orders",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Administrators can manage products",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Administrators can manage customer accounts",
+                "category": "Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "System supports 20,000 simultaneous users",
+                "category": "Non-Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Product search results load within 2 seconds under normal operating conditions",
+                "category": "Non-Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Platform maintains 99.95% monthly availability",
+                "category": "Non-Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Sensitive customer information is encrypted during storage",
+                "category": "Non-Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "Sensitive customer information is encrypted during transmission",
+                "category": "Non-Functional",
+                "priority": "High"
+            },
+            {
+                "requirement": "System supports future expansion without major architectural changes",
+                "category": "Non-Functional",
+                "priority": "Medium"
+            },
+            {
+                "requirement": "System processes orders reliably without creating duplicate orders",
+                "category": "Non-Functional",
+                "priority": "High"
+            }
+        ],
+        "ambiguities": [
+            {
+                "requirement": "Product search results load within 2 seconds under normal operating conditions",
+                "issue": "Definition of 'normal operating conditions' is unclear",
+                "missing_detail": "Specify load, traffic patterns, and environmental factors that constitute normal conditions"
+            },
+            {
+                "requirement": "System supports future expansion without major architectural changes",
+                "issue": "What constitutes a 'major architectural change' is vague",
+                "missing_detail": "Define thresholds or criteria for architectural changes"
+            }
+        ],
+        "contradictions": [],
+        "dependencies": [
+            {
+                "requirement": "Customers can place orders",
+                "depends_on": "Customers can add products to their shopping cart",
+                "explanation": "Placing an order requires items to be in the cart"
+            },
+            {
+                "requirement": "System processes orders reliably without creating duplicate orders",
+                "depends_on": "Customers can place orders",
+                "explanation": "Order processing reliability is contingent on the ability to place orders"
+            }
+        ],
+        "clarification_questions": [
+            {
+                "question": "What specific performance metrics define 'normal operating conditions' for the 2-second search result requirement?",
+                "reason": "To accurately design and test search performance",
+                "priority": "High"
+            },
+            {
+                "question": "What are the acceptable thresholds for 'major architectural changes' that would violate the future expansion requirement?",
+                "reason": "To guide architectural decisions and scalability planning",
+                "priority": "Medium"
+            }
+        ]
+    },
+    "10": {
+        "error": "Groq API rate limit reached. Please try again later."
+    }
+}
